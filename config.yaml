@@ -1,0 +1,61 @@
+data_root: Y:\20251021-WeiHangPing
+radio_dir: Y:\20251021-WeiHangPing\Radiology
+path_dir: D:\20251021-WeiHangPing\Pathology
+intra_mask_id: 1
+extractor_settings: ./custom_settings/exampleCT.yaml
+task_column: label
+clinic_file: Y:\20251021-WeiHangPing\Clinical.csv
+survival_file: Y:\20251021-WeiHangPing\Survival.csv
+dataset_column: group
+ml_models:
+#   - LR
+#   - KNN
+  - RandomForest
+#   - ExtraTrees
+  - XGBoost
+  - LightGBM
+  - SVM
+#   - GradientBoost
+#   - nb
+sel_model: LR
+display.fontsize: 20
+modals: [CT]
+subsets: [train, val, test1, test2]
+# subsets: [train, val, DY, ND]
+DISABLE_VIDEO: True
+model_root: Y:\20251021-WeiHangPing\models
+label_mapping:
+  0: Negative
+  1: Positive
+save_norm: False
+label_file: group.csv
+# label_file: split_info/label-RND-8.csv
+auto__label_file: 
+  - split_info/label-RND-0.csv
+  - split_info/label-RND-1.csv
+  - split_info/label-RND-2.csv
+  - split_info/label-RND-3.csv
+  - split_info/label-RND-4.csv
+  - split_info/label-RND-5.csv
+  - split_info/label-RND-6.csv
+  - split_info/label-RND-7.csv
+  - split_info/label-RND-8.csv
+  - split_info/label-RND-9.csv
+compare_models: []
+force_SN: False
+event_col: DFS
+duration_col: DFSTIME
+summary_models: [Clinical, Pathomics, Radiomics, Peri1mm, Peri3mm, Peri5mm, Habitat, Transformer, Stacking]
+sel_model:
+  Clinical: LightGBM
+  Pathomics: RandomForest
+  Radiomics: LightGBM
+  Peri1mm: XGBoost
+  Peri3mm: XGBoost
+  Peri5mm: RandomForest
+  Habitat: RandomForest
+  Transformer: Transformer
+metric_spec: AUC
+metric_spec_ids: 
+metric_spec_agg: mean
+display.colors: Set1
